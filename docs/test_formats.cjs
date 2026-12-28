@@ -30,6 +30,13 @@ test('embedded and paired binary glTF',async()=>{
  g.buffers[0].uri='data:application/octet-stream;base64,'+data.toString('base64');
  assert.equal(await parseScene(json(g)),s);
 });
+test('paired binary glTF rejects missing or ambiguous companion files with recovery guidance',async()=>{
+ const g=structuredClone(scene);
+ g.buffers[0].uri='test.bin';
+ const guidance=/Select the matching local \.bin alongside the \.gltf, or export GLB\./;
+ await assert.rejects(parseScene(json(g),[]),guidance);
+ await assert.rejects(parseScene(json(g),[file('test.bin',data),file('test.bin',data)]),guidance);
+});
 test('reject remote, out of bounds, cycles and truncated GLB',async()=>{
  const g=structuredClone(scene);
  g.buffers[0].uri='https://invalid.example/test.bin';
