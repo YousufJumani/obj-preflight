@@ -433,7 +433,8 @@ function comparison(active){
   $('legend').hidden=$('before').hidden=!active;
   $('compare').setAttribute('aria-pressed',active);
   $('compare').textContent=active?'Exit comparison':'Compare side by side';
-  $('orbit').hidden=active||!!current.url;
+  $('orbit').hidden=!!current.url;
+  $('orbitHint').textContent=active?'Drag right view to rotate both':'Drag to orbit';
   if(!active){if(original)original.set(null);return;}
   if(!original)original=makeViewer($('before'));
   original.set(current.source);
