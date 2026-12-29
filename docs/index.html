@@ -14,6 +14,8 @@
 <style>
 #stage.split #before{width:var(--share,50%)}
 #stage.split #view{left:var(--share,50%);width:calc(100% - var(--share,50%))}
+/* The comparison controls occupy the bottom; put the shared orbit hint above them. */
+#stage.split .orbit{display:flex;top:76px;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;background:#131a21ed;border-radius:8px;padding:5px 8px}
 #stage.wipe img{position:absolute;width:90%;height:74%;object-fit:contain}
 .wipe #texture{clip-path:inset(0 calc(100% - var(--share)) 0 0)}
 #encoded{clip-path:inset(0 0 0 var(--share))}
@@ -161,7 +163,7 @@ header .discovery{color:var(--mint)}
     <button aria-pressed="false" data-mode="wire"><i data-i="wire"></i>Wireframe</button>
     <button aria-pressed="false" data-mode="normals"><i data-i="sphere"></i>Normals</button>
    </div>
-   <div class="orbit" id="orbit"><i data-i="orbit"></i>Drag to orbit</div>
+   <div class="orbit" id="orbit"><i data-i="orbit"></i><span id="orbitText">Drag to orbit</span></div>
    <div id="busy" hidden role="status">Processing…</div>
     <div id="splitControl" hidden><label for="split">Comparison split</label> <output id="share" for="split">50%</output>
      <input type="range" min="20" max="80" value="50" id="split"></div>
